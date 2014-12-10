@@ -7,6 +7,7 @@ There are several implementations of `libsass` for a variety of languages. Here 
 * [go_sass](https://github.com/suapapa/go_sass)
 * [gosass](https://github.com/moovweb/gosass)
 * [go-sass](https://github.com/SamWhited/go-sass)
+* [Wellington](https://github.com/wellington/wellington)
 
 ### Lua
 * [lua-sass](https://github.com/craigbarnes/lua-sass)
