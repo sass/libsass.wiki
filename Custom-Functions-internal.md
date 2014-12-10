@@ -6,27 +6,32 @@ Custom functions are internally represented by the `Sass_C_Function_Descriptor` 
 
 ```
 struct Sass_C_Function_Descriptor {
-  const char*     signature;
-  Sass_C_Function function;
-  void *cookie;
+  const char*      signature;
+  Sass_C_Function  function;
+  void             *cookie;
 };
 ```
 
-- `signature`: The function declaration, like `foo($bar,$baz)`
-- `function`: Reference to the C function callback
-- `cookie`: any pointer you want to attach
+- `signature`: The function declaration, like `foo($bar, $baz:1)`
+- `function`:  Reference to the C function callback
+- `cookie`:    any pointer you want to attach
 
 ### signature
 
-The signature defines how the function can be invoked (including the argument list).
+The signature defines how the function can be invoked which arguments are required and which are optional.  Required arguments will be enforced by libsass and a SASS error is thrown when found.  Optional arguments are passed if provided.  When optional arguments are not provided, the defaults are passed to the custom function.
+
+    foo($bar, $baz: 2)
+
+In this example, `$bar` is required and will error if not passed.  `$baz` is optional and the default value of 2 will be passed if the sass code does not specify one.
 
 ### function
 
-The callback function needs to be of the fallowing form:
+The callback function needs to be of the following form:
 
-```
-union Sass_Value call_sass_function(const union Sass_Value s_args, void *cookie)
-```
+    union Sass_Value call_sass_function(
+        const union Sass_Value s_args, 
+        void *cookie
+    )
 
 You can now assign this function as the callback for the function descriptor:
 
