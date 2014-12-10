@@ -1,24 +1,71 @@
-# C-Interface
+### Introduction
 
-## Usage
+Libsass wouldn't be much good without a way to interface with it.  These interface documentations describe the various functions and data structures available to implementers.  The reader should become comfortable with [[Sass_Value|API-Documentation#sass_value-api]], custom callback structure via [[Sass_C_Function_Descriptor|API-Documentation#internal-sass_c_function-structs]], and [[Parsing and Compiling]] sass code.
 
-```C
-#include "sass_context.h"
-```
+To get a feel for what is available, check out [sass_context.h](https://github.com/sass/libsass/blob/master/sass_context.h).
 
-The old interface may still work, but is deprecated and incompatible with `sass_context.h`.
+**Deprecation warning** The old interface may still work, but is deprecated and incompatible with this documentation which focuses on the new API `sass_context.h`.
 
 ```C
 #include "sass_interface.h"
 ```
 
-
 ## Example Implementations
 
-The proof is in the pudding, skip to these if you just want to see working code.
+The proof is in the pudding, skip to these if you want to see example code.
 
 1. [Perl Example](../Perl-Example)
 2. [Go Example](http://godoc.org/github.com/wellington/wellington/context#GoBridge)
+
+## Usage
+
+You will need to include this header file.
+```C
+#include "sass_context.h"
+```
+
+The sass interface covers many use cases.  If you find there's something you are missing in the interface, then please [[file a ticket|https://github.com/sass/libsass/issues/new]].
+
+## Compiling your code
+
+The most important is your sass files (or string of sass code).  With this, you will want to start a libsass compiler.  Here is some pseudocode describing the process.  The compiler has two different modes direct input as a string with `Sass_Data_Context` or libsass will do file reading for you by using `Sass_File_Context`.  See the code for a list of options available [[Sass_Options|https://github.com/sass/libsass/blob/85bccf2/sass_context.cpp#L31]]
+
+**Building a file compiler**
+
+    compiler = sass_make_file_context("file.scss")
+    options = sass_file_context_get_options()
+    sass_option_set_precision(options, 1)
+    sass_option_set_source_comments(options, true)
+
+    sass_file_context_set_options(compiler, options)
+    sass_compiler_parse(compiler)
+    sass_compiler_execute(compiler)
+
+    output = sass_context_get_output_string(compiler)
+    // Retrieve errors during compilation
+    error_status = sass_context_get_error_status(compiler)
+    json_error = sass_context_get_error_json(compiler)
+    // Release memory dedicated to the C compiler
+    sass_delete_compiler(compiler)
+
+**Building a data compiler**
+
+    compiler = sass_make_data_context("div { a { color: blue; } }")
+    options = sass_data_context_get_options()
+    sass_option_set_precision(options, 1)
+    sass_option_set_source_comments(options, true)
+
+    sass_data_context_set_options(compiler, options)
+    sass_compiler_parse(compiler)
+    sass_compiler_execute(compiler)
+
+    output = sass_context_get_output_string(compiler)
+    // div a { color: blue; }
+    // Retrieve errors during compilation
+    error_status = sass_context_get_error_status(compiler)
+    json_error = sass_context_get_error_json(compiler)
+    // Release memory dedicated to the C compiler
+    sass_delete_compiler(compiler)    
 
 ## Internals
 
@@ -217,7 +264,6 @@ struct Sass_Options* sass_file_context_get_options (struct Sass_File_Context* fi
 struct Sass_Options* sass_data_context_get_options (struct Sass_Data_Context* data_ctx);
 void sass_file_context_set_options (struct Sass_File_Context* file_ctx, struct Sass_Options* opt);
 void sass_data_context_set_options (struct Sass_Data_Context* data_ctx, struct Sass_Options* opt);
-
 
 // Getters for options
 int sass_option_get_precision (struct Sass_Options* options);
