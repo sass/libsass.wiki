@@ -18,7 +18,7 @@ The old interface may still work, but is deprecated and incompatible with `sass_
 The proof is in the pudding, skip to these if you just want to see working code.
 
 1. [Perl Example](../Perl-Example)
-2. [Go Example](http://godoc.org/github.com/wellington/wellington/context#Cookie)
+2. [Go Example](http://godoc.org/github.com/wellington/wellington/context#GoBridge)
 
 ## Internals
 
