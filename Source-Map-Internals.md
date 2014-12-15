@@ -1,4 +1,4 @@
-This document is mainly indented for developers!
+This document is mainly intended for developers!
 
 # Documenting some of the source map internals
 
