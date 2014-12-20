@@ -179,6 +179,10 @@ Sass_C_Import_Callback importer;
 ### sass_context
 
 ```C
+// store context type info
+enum Sass_Input_Style type;
+````
+```C
 // generated output data
 char* output_string;
 ```
