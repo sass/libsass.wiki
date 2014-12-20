@@ -265,6 +265,7 @@ struct Sass_Options* sass_data_context_get_options (struct Sass_Data_Context* da
 void sass_file_context_set_options (struct Sass_File_Context* file_ctx, struct Sass_Options* opt);
 void sass_data_context_set_options (struct Sass_Data_Context* data_ctx, struct Sass_Options* opt);
 
+
 // Getters for options
 int sass_option_get_precision (struct Sass_Options* options);
 enum Sass_Output_Style sass_option_get_output_style (struct Sass_Options* options);
@@ -477,7 +478,8 @@ enum Sass_Tag {
   SASS_LIST,
   SASS_MAP,
   SASS_NULL,
-  SASS_ERROR
+  SASS_ERROR,
+  SASS_WARNING
 };
 
 // Tags for denoting Sass list separators
@@ -488,63 +490,68 @@ enum Sass_Separator {
 
 // Return the sass tag for a generic sass value
 // Check is needed before accessing specific values!
-enum Sass_Tag sass_value_get_tag (union Sass_Value* v);
+enum Sass_Tag sass_value_get_tag (const union Sass_Value* v);
 
 // Check value to be of a specific type
 // Can also be used before accessing properties!
-bool sass_value_is_null (union Sass_Value* v);
-bool sass_value_is_number (union Sass_Value* v);
-bool sass_value_is_string (union Sass_Value* v);
-bool sass_value_is_boolean (union Sass_Value* v);
-bool sass_value_is_color (union Sass_Value* v);
-bool sass_value_is_list (union Sass_Value* v);
-bool sass_value_is_map (union Sass_Value* v);
-bool sass_value_is_error (union Sass_Value* v);
+bool sass_value_is_null (const union Sass_Value* v);
+bool sass_value_is_number (const union Sass_Value* v);
+bool sass_value_is_string (const union Sass_Value* v);
+bool sass_value_is_boolean (const union Sass_Value* v);
+bool sass_value_is_color (const union Sass_Value* v);
+bool sass_value_is_list (const union Sass_Value* v);
+bool sass_value_is_map (const union Sass_Value* v);
+bool sass_value_is_error (const union Sass_Value* v);
+bool sass_value_is_warning (const union Sass_Value* v);
 
 // Getters and setters for Sass_Number
-double sass_number_get_value (union Sass_Value* v);
+double sass_number_get_value (const union Sass_Value* v);
 void sass_number_set_value (union Sass_Value* v, double value);
-const char* sass_number_get_unit (union Sass_Value* v);
+const char* sass_number_get_unit (const union Sass_Value* v);
 void sass_number_set_unit (union Sass_Value* v, char* unit);
 
 // Getters and setters for Sass_String
-const char* sass_string_get_value (union Sass_Value* v);
+const char* sass_string_get_value (const union Sass_Value* v);
 void sass_string_set_value (union Sass_Value* v, char* value);
 
 // Getters and setters for Sass_Boolean
-bool sass_boolean_get_value (union Sass_Value* v);
+bool sass_boolean_get_value (const union Sass_Value* v);
 void sass_boolean_set_value (union Sass_Value* v, bool value);
 
 // Getters and setters for Sass_Color
-double sass_color_get_r (union Sass_Value* v);
+double sass_color_get_r (const union Sass_Value* v);
 void sass_color_set_r (union Sass_Value* v, double r);
-double sass_color_get_g (union Sass_Value* v);
+double sass_color_get_g (const union Sass_Value* v);
 void sass_color_set_g (union Sass_Value* v, double g);
-double sass_color_get_b (union Sass_Value* v);
+double sass_color_get_b (const union Sass_Value* v);
 void sass_color_set_b (union Sass_Value* v, double b);
-double sass_color_get_a (union Sass_Value* v);
+double sass_color_get_a (const union Sass_Value* v);
 void sass_color_set_a (union Sass_Value* v, double a);
 
 // Getter for the number of items in list
-size_t sass_list_get_length (union Sass_Value* v);
+size_t sass_list_get_length (const union Sass_Value* v);
 // Getters and setters for Sass_List
-enum Sass_Separator sass_list_get_separator (union Sass_Value* v);
+enum Sass_Separator sass_list_get_separator (const union Sass_Value* v);
 void sass_list_set_separator (union Sass_Value* v, enum Sass_Separator value);
 // Getters and setters for Sass_List values
-union Sass_Value* sass_list_get_value (union Sass_Value* v, size_t i);
+union Sass_Value* sass_list_get_value (const union Sass_Value* v, size_t i);
 void sass_list_set_value (union Sass_Value* v, size_t i, union Sass_Value* value);
 
 // Getter for the number of items in map
-size_t sass_map_get_length (union Sass_Value* v);
+size_t sass_map_get_length (const union Sass_Value* v);
 // Getters and setters for Sass_List keys and values
-union Sass_Value* sass_map_get_key (union Sass_Value* v, size_t i);
+union Sass_Value* sass_map_get_key (const union Sass_Value* v, size_t i);
 void sass_map_set_key (union Sass_Value* v, size_t i, union Sass_Value*);
-union Sass_Value* sass_map_get_value (union Sass_Value* v, size_t i);
+union Sass_Value* sass_map_get_value (const union Sass_Value* v, size_t i);
 void sass_map_set_value (union Sass_Value* v, size_t i, union Sass_Value*);
 
 // Getters and setters for Sass_Error
-char* sass_error_get_message (union Sass_Value* v);
+char* sass_error_get_message (const union Sass_Value* v);
 void sass_error_set_message (union Sass_Value* v, char* msg);
+
+// Getters and setters for Sass_Warning
+char* sass_warning_get_message (const union Sass_Value* v);
+void sass_warning_set_message (union Sass_Value* v, char* msg);
 
 // Creator functions for all value types
 union Sass_Value* sass_make_null    (void);
@@ -555,6 +562,7 @@ union Sass_Value* sass_make_color   (double r, double g, double b, double a);
 union Sass_Value* sass_make_list    (size_t len, enum Sass_Separator sep);
 union Sass_Value* sass_make_map     (size_t len);
 union Sass_Value* sass_make_error   (const char* msg);
+union Sass_Value* sass_make_warning (const char* msg);
 
 // Generic destructor function for all types
 // Will release memory of all associated Sass_Values
@@ -616,6 +624,11 @@ struct Sass_Error {
   char*         message;
 };
 
+struct Sass_Warning {
+  enum Sass_Tag tag;
+  char*         message;
+};
+
 union Sass_Value {
   struct Sass_Unknown unknown;
   struct Sass_Boolean boolean;
@@ -626,6 +639,7 @@ union Sass_Value {
   struct Sass_Map     map;
   struct Sass_Null    null;
   struct Sass_Error   error;
+  struct Sass_Warning   warning;
 };
 
 struct Sass_MapPair {
@@ -638,12 +652,15 @@ struct Sass_MapPair {
 
 ```C
 // Forward declaration
+struct Sass_Import;
+
+// Forward declaration
 struct Sass_C_Import_Descriptor;
 
 // Typedef defining the custom importer callback
 typedef struct Sass_C_Import_Descriptor (*Sass_C_Import_Callback);
 // Typedef defining the importer c function prototype
-typedef struct Sass_Import** (*Sass_C_Import_Fn) (const char* url, void* cookie);
+typedef struct Sass_Import** (*Sass_C_Import_Fn) (const char* url, const char* prev, void* cookie);
 
 // Creators for custom importer callback (with some additional pointer)
 // The pointer is mostly used to store the callback into the actual binding
@@ -653,11 +670,14 @@ Sass_C_Import_Callback sass_make_importer (Sass_C_Import_Fn, void* cookie);
 Sass_C_Import_Fn sass_import_get_function (Sass_C_Import_Callback fn);
 void* sass_import_get_cookie (Sass_C_Import_Callback fn);
 
+// Deallocator for associated memory
+void sass_delete_importer (Sass_C_Import_Callback fn);
 
 // Creator for sass custom importer return argument list
 struct Sass_Import** sass_make_import_list (size_t length);
 // Creator for a single import entry returned by the custom importer inside the list
 struct Sass_Import* sass_make_import_entry (const char* path, char* source, char* srcmap);
+struct Sass_Import* sass_make_import (const char* path, const char* base, char* source, char* srcmap);
 
 // Setters to insert an entry into the import list (you may also use [] access directly)
 // Since we are dealing with pointers they should have a guaranteed and fixed size
@@ -666,6 +686,7 @@ struct Sass_Import* sass_import_get_list_entry (struct Sass_Import** list, size_
 
 // Getters for import entry
 const char* sass_import_get_path (struct Sass_Import*);
+const char* sass_import_get_base (struct Sass_Import*);
 const char* sass_import_get_source (struct Sass_Import*);
 const char* sass_import_get_srcmap (struct Sass_Import*);
 // Explicit functions to take ownership of these items
@@ -675,6 +696,8 @@ char* sass_import_take_srcmap (struct Sass_Import*);
 
 // Deallocator for associated memory (incl. entries)
 void sass_delete_import_list (struct Sass_Import**);
+// Just in case we have some stray import structs
+void sass_delete_import (struct Sass_Import*);
 
 
 // Forward declaration
@@ -684,12 +707,16 @@ struct Sass_C_Function_Descriptor;
 typedef struct Sass_C_Function_Descriptor* (*Sass_C_Function_List);
 typedef struct Sass_C_Function_Descriptor (*Sass_C_Function_Callback);
 // Typedef defining custom function prototype and its return value type
-typedef union Sass_Value*(*Sass_C_Function) (union Sass_Value*, void *cookie);
+typedef union Sass_Value*(*Sass_C_Function) (const union Sass_Value*, void* cookie);
 
 
 // Creators for sass function list and function descriptors
 Sass_C_Function_List sass_make_function_list (size_t length);
 Sass_C_Function_Callback sass_make_function (const char* signature, Sass_C_Function fn, void* cookie);
+
+// Setters and getters for callbacks on function lists
+Sass_C_Function_Callback sass_function_get_list_entry(Sass_C_Function_List* list, size_t pos);
+void sass_function_set_list_entry(Sass_C_Function_List* list, Sass_C_Function_Callback cb, size_t pos);
 
 // Getters for custom function descriptors
 const char* sass_function_get_signature (Sass_C_Function_Callback fn);
@@ -703,6 +730,7 @@ void* sass_function_get_cookie (Sass_C_Function_Callback fn);
 // External import entry
 struct Sass_Import {
   char* path;
+  char* base;
   char* source;
   char* srcmap;
 };
