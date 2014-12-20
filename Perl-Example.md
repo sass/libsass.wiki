@@ -36,13 +36,18 @@ if (importer_sv) { sass_option_set_importer(sass_options, sass_make_importer(sas
 ### compile_sass_file 
 
 ```C
-struct Sass_Data_Context* data_ctx = sass_make_data_context(input_string);
-struct Sass_Context* ctx = sass_data_context_get_context(data_ctx);
+struct Sass_File_Context* file_ctx = sass_make_file_context(input_path);
+struct Sass_Context* ctx = sass_file_context_get_context(file_ctx);
 struct Sass_Options* ctx_opt = sass_context_get_options(ctx);
 SV* err = init_sass_options(ctx_opt, options);
-if (!SvTRUE(err)) sass_compile_data_context(data_ctx);
+if (!SvTRUE(err)) {
+  struct Sass_Compiler* compiler = sass_make_file_compiler(file_ctx);
+  sass_compiler_parse(compiler);
+  sass_compiler_execute(compiler);
+  sass_delete_compiler(compiler);
+}
 finalize_sass_context(ctx, RETVAL, err);
-sass_delete_data_context(data_ctx);
+sass_delete_file_context(file_ctx);
 ```
 
 Or if you only want to query `included_files`:
