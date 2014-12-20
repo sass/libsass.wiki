@@ -72,8 +72,9 @@ sass_delete_file_context(file_ctx);
 ### sass_importer
 
 ```C
-struct Sass_Import** sass_importer(const char* url, void* cookie)
+struct Sass_Import** sass_importer(const char* url, const char* prev, void* cookie)
 {
+  // prev is the last import from which we are called
   struct Sass_Import** incs = sass_make_import_list(2);
   incs[0] = sass_make_import_entry("virtual.scss", strdup(source), 0);
   incs[1] = sass_make_import_entry("include.scss", 0, 0);
