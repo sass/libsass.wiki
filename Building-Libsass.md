@@ -1,4 +1,4 @@
-`libsass` is only a library and does not do much on its own. You need an implementation that you can use from the [command line] [6]. Or some [bindings](Implementations) to use it within your favorite programming language. You should be able to get [`sassc`] [6] running by following the instructions in this guide.
+`libsass` is only a library and does not do much on its own. You need an implementation that you can use from the [command line] [6]. Or some [[bindings|Implementations]] to use it within your favorite programming language. You should be able to get [`sassc`] [6] running by following the instructions in this guide.
 
 Building on different Operating Systems
 --
@@ -20,7 +20,9 @@ Windows build support was added very recently and should be considered experimen
 
 ### Building on Max OS X (untested)
 
-People seem to have successfully compiled `libsass` on Mac OS X, but unfortunately we have no official documentation on how this has to be done. It might work by setting clang as the compiler and just calling make. 
+Builds seem to work the same as on linux, but you also have to possibility to install libsass via homebrew.
+
+- [Building on Mac OS X] [10]
 
 ### Building a system library (experimental)
 
@@ -83,3 +85,4 @@ There were some efforts to get `libsass` to compile with CMake, which should mak
 [7]: https://github.com/sass/libsass/blob/master/.travis.yml
 [8]: https://github.com/sass/libsass/blob/master/appveyor.yml
 [9]: https://github.com/sass/libsass/wiki/Implementations
+[10]: https://github.com/sass/libsass/wiki/Building-on-Mac-OS-X
