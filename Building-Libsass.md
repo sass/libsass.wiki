@@ -74,12 +74,12 @@ Why not using CMake?
 
 There were some efforts to get `libsass` to compile with CMake, which should make it easier to create build files for linux and windows. Unfortunately this was not completed. But we are certainly open for PRs!
 
-[1]: https://github.com/mgreter/libsass/wiki/Building-with-makefiles
-[2]: https://github.com/mgreter/libsass/wiki/Building-with-autotools
-[3]: https://github.com/mgreter/libsass/wiki/Building-on-Windows
-[4]: https://github.com/mgreter/libsass/wiki/Building-shared-system-library
+[1]: https://github.com/sass/libsass/wiki/Building-with-makefiles
+[2]: https://github.com/sass/libsass/wiki/Building-with-autotools
+[3]: https://github.com/sass/libsass/wiki/Building-on-Windows
+[4]: https://github.com/sass/libsass/wiki/Building-shared-system-library
 [5]: https://github.com/sass/sass-spec
 [6]: https://github.com/sass/sassc
 [7]: https://github.com/sass/libsass/blob/master/.travis.yml
 [8]: https://github.com/sass/libsass/blob/master/appveyor.yml
-[9]: https://github.com/mgreter/libsass/wiki/Implementations
+[9]: https://github.com/sass/libsass/wiki/Implementations
