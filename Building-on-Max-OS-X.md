@@ -1,6 +1,3 @@
-Building on Max OS X
-==
-
 To install libsass, make sure the OS X build tools are installed:
 
     xcode-select --install
