@@ -21,7 +21,6 @@ cd ..
 This should install these files
 ```bash
 # $ ls -la /usr/lib/libsass.*
-/usr/lib/libsass.a
 /usr/lib/libsass.la
 /usr/lib/libsass.so -> libsass.so.0.0.9
 /usr/lib/libsass.so.0 -> libsass.so.0.0.9
