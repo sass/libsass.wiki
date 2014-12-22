@@ -20,7 +20,7 @@ Windows build support was added very recently and should be considered experimen
 
 ### Building on Max OS X (untested)
 
-Work the same as on linux, but you can also install libsass via `homebrew`.
+Works the same as on linux, but you can also install libsass via `homebrew`.
 
 - [Building on Mac OS X] [10]
 
