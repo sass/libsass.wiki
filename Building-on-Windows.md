@@ -1,4 +1,4 @@
-We support builds via MingGW and via Visual Studio Community 2013.
+We support builds via MingGW and via Visual Studio Community 2013.  
 Both should be considered experimental (MinGW was better tested)!
 
 ## Building via MingGW (makefiles)
