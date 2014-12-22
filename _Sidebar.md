@@ -2,6 +2,7 @@
 [Contributing](Contributing)  
 [Issue Triage](Issue-Triage)  
 [Implementations](Implementations)  
+[Building Libsass](Building-Libsass)  
 [The LibSass Compatibility Plan](The-LibSass-Compatibility-Plan)  
 [C-API Documentation](API-Documentation)  
 [Source Map Internals](Source-Map-Internals)  
