@@ -10,7 +10,7 @@ You need to have the following components installed:
 
 Next we need to install [git for windows] [2]. You probably want to check the option to add it to the global path, but you do not need to install the unix tools.
 
-If you want to run the spec test-suite you also need [ruby] [3] and a few gems available. Just grab the [latest installer] [3] and make sure it is added to the global path. Then add the missing gems:
+If you want to run the spec test-suite you also need [ruby] [3] and a few gems available. Grab the [latest installer] [3] and make sure to add it the global path. Then install the missing gems:
 
 ```bash
 gem install minitest
