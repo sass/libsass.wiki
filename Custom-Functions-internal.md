@@ -60,13 +60,14 @@ void free_sass_value (const union Sass_Value val);
 
 ## Example main.c
 
-```
-#include <stdio.h>
+```#include <stdio.h>
+#include <stdint.h>
 #include "sass_context.h"
 
 union Sass_Value* call_sass_function(const union Sass_Value* s_args, void* cookie)
 {
-  return sass_make_number(42, "px");
+  // we actually abuse the void* to store an "int"
+  return sass_make_number((intptr_t)cookie, "px");
 }
 
 int main( int argc, const char* argv[] )
@@ -82,7 +83,7 @@ int main( int argc, const char* argv[] )
 
   // allocate a custom function caller
   Sass_C_Function_Callback fn_foo =
-    sass_make_function("foo()", call_sass_function, 0);
+    sass_make_function("foo()", call_sass_function, (void*)42);
 
   // create list of all custom functions
   Sass_C_Function_List fn_list = sass_make_function_list(1);
