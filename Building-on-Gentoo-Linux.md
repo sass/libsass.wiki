@@ -2,9 +2,6 @@ Here two ebuilds to compile libsass and sassc on gentoo linux. If you do not kno
 
 ## www-misc/libsass/libsass-9999.ebuild
 ```ebuild
-# Copyright 2010-2011 Gentoo Foundation
-# Distributed under the terms of the GNU General Public License v2
-# $Header: $
 EAPI=4
 
 inherit eutils git-2 autotools
@@ -28,9 +25,6 @@ src_prepare() {
 
 ## www-misc/sassc/sassc-9999.ebuild
 ```ebuild
-# Copyright 2010-2011 Gentoo Foundation
-# Distributed under the terms of the GNU General Public License v2
-# $Header: $
 EAPI=4
 
 inherit eutils git-2 autotools
