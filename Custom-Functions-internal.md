@@ -32,7 +32,9 @@ The callback function needs to be of the following form:
 union Sass_Value* call_sass_function(
     const union Sass_Value* s_args, 
     void*                   cookie
-)
+) {
+  return sass_clone_value(s_args);
+}
 ```
 
 ### cookie
@@ -52,8 +54,11 @@ union Sass_Value make_sass_map     (size_t len);
 union Sass_Value make_sass_null    ();
 union Sass_Value make_sass_error   (const char* msg);
 
+// Make a deep cloned copy of the given sass value
+union Sass_Value* sass_clone_value (const union Sass_Value* val);
+
 // deallocate memory (incl. all copied memory)
-void free_sass_value (const union Sass_Value val);
+void sass_delete_value (const union Sass_Value* val);
 ```
 
 ## Example main.c
