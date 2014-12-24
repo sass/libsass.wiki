@@ -18,11 +18,11 @@ struct Sass_C_Function_Descriptor {
 
 ### signature
 
-The signature defines how the function can be invoked which arguments are required and which are optional.  Required arguments will be enforced by libsass and a SASS error is thrown when found.  Optional arguments are passed if provided.  When optional arguments are not provided, the defaults are passed to the custom function.
+The signature defines how the function can be invoked. It also declares which arguments are required and which are optional.  Required arguments will be enforced by libsass and a SASS error is thrown in the event a call as missing an argument. Optional arguments only need to be present when you want to overwrite the default value.
 
     foo($bar, $baz: 2)
 
-In this example, `$bar` is required and will error if not passed.  `$baz` is optional and the default value of 2 will be passed if the sass code does not specify one.
+In this example, `$bar` is required and will error if not passed. `$baz` is optional and the default value of it is 2. A call like `foo(10)` is therefore equal to `foo(10, 2)`, while `foo()` will produce an error.
 
 ### function
 
@@ -41,7 +41,7 @@ fn_descriptor.function = call_sass_function;
 
 ### cookie
 
-The cookie can hold any pointer you want. In the `perl-libsass` implementation it holds the structure with the reference of the actual registered callback into the perl interpreter. Before that call `perl-libsass` will convert all `Sass_Values` to corresponding perl data types (so they can be used natively inside the perl interpretor). The callback can also return a `Sass_Value`. In `perl-libsass` the actual function returns a perl value, which has to converted before `libsass` can work with it again!
+The cookie can hold any pointer you want. In the `perl-libsass` implementation it holds the structure with the reference of the actual registered callback into the perl interpreter. Before that call `perl-libsass` will convert all `Sass_Values` to corresponding perl data types (so they can be used natively inside the perl interpretor). The callback can also return a `Sass_Value`. In `perl-libsass` the actual function returns a perl value, which has to be converted before `libsass` can work with it again!
 
 ## Sass_Values
 
