@@ -7,7 +7,7 @@ We're working hard on moving to full parity with Ruby Sass... learn more at the 
 
 ### Implementing libsass
 
-If you're interested in implementing libsass in your own project see the [[API Documentation|API-Documentation]] which now includes implementing your own [[Sass functions|https://github.com/sass/libsass/wiki/Custom-Functions-internal]].  You may wish to [[look at other implementations|Implementations]] for your language of choice. Or make your own!
+If you're interested in implementing libsass in your own project see the [[API Documentation|API-Documentation]] which now includes implementing your own [[Sass functions|API-Sass-Function]].  You may wish to [[look at other implementations|Implementations]] for your language of choice. Or make your own!
 
 ### Contributing to libsass
 
