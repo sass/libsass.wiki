@@ -60,7 +60,8 @@ void free_sass_value (const union Sass_Value val);
 
 ## Example main.c
 
-```#include <stdio.h>
+```C
+#include <stdio.h>
 #include <stdint.h>
 #include "sass_context.h"
 
