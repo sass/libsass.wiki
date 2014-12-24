@@ -76,6 +76,11 @@ Why not using CMake?
 
 There were some efforts to get `libsass` to compile with CMake, which should make it easier to create build files for linux and windows. Unfortunately this was not completed. But we are certainly open for PRs!
 
+Miscellaneous
+--
+
+- [[Ebuilds for Gentoo Linux|Building-on-Gentoo-Linux]]
+
 [1]: https://github.com/sass/libsass/wiki/Building-with-makefiles
 [2]: https://github.com/sass/libsass/wiki/Building-with-autotools
 [3]: https://github.com/sass/libsass/wiki/Building-on-Windows
