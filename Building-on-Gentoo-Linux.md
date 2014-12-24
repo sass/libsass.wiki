@@ -1,3 +1,5 @@
+Here two ebuilds to compile libsass and sassc on gentoo linux. If you do not know how to use these ebuilds, you should probably read the gentoo wiki page about [portage overlays](http://wiki.gentoo.org/wiki/Overlay).
+
 ## www-misc/libsass/libsass-9999.ebuild
 ```ebuild
 # Copyright 2010-2011 Gentoo Foundation
@@ -85,30 +87,4 @@ int main( int argc, const char* argv[] )
   return status;
 
 }
-```
-
-## Compile main.c
-```bash
-gcc -c main.c -o main.o
-gcc -o sample main.o -lsass
-./sample styles.scss
-```
-
-## Example version.c
-```C
-#include <stdio.h>
-#include "sass_context.h"
-
-void main()
-{
-  // put a debug message to the console (stdout)
-  printf("using libsass version: %s\n", libsass_version());
-}
-```
-
-## Compile version.c
-```bash
-gcc -c version.c -o version.o
-gcc -o version version.o -lsass
-./version => "version: 3.1.0-beta"
 ```
