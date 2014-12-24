@@ -4,7 +4,7 @@ Custom functions are internally represented by the `Sass_C_Function_Descriptor` 
 
 ## Sass_C_Function_Descriptor
 
-```
+```C
 struct Sass_C_Function_Descriptor {
   const char*      signature;
   Sass_C_Function  function;
@@ -28,14 +28,16 @@ In this example, `$bar` is required and will error if not passed. `$baz` is opti
 
 The callback function needs to be of the following form:
 
-    union Sass_Value* call_sass_function(
-        const union Sass_Value s_args, 
-        void *cookie
-    )
+```C
+union Sass_Value* call_sass_function(
+    const union Sass_Value s_args, 
+    void *cookie
+)
+```
 
 You can now assign this function as the callback for the function descriptor:
 
-```
+```C
 fn_descriptor.function = call_sass_function;
 ```
 
@@ -45,7 +47,7 @@ The cookie can hold any pointer you want. In the `perl-libsass` implementation i
 
 ## Sass_Values
 
-```
+```C
 union Sass_Value make_sass_boolean (int val);
 union Sass_Value make_sass_number  (double val, const char* unit);
 union Sass_Value make_sass_color   (double r, double g, double b, double a);
@@ -109,7 +111,7 @@ int main( int argc, const char* argv[] )
 
 ## Compile main.c
 
-```
+```bash
 gcc -c main.c -o main.o
 gcc -o sample main.o -lsass
 echo "foo { margin: foo(); }" > foo.scss
