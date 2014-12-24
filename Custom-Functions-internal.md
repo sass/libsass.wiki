@@ -30,15 +30,9 @@ The callback function needs to be of the following form:
 
 ```C
 union Sass_Value* call_sass_function(
-    const union Sass_Value s_args, 
+    const union Sass_Value* s_args, 
     void *cookie
 )
-```
-
-You can now assign this function as the callback for the function descriptor:
-
-```C
-fn_descriptor.function = call_sass_function;
 ```
 
 ### cookie
