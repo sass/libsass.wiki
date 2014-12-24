@@ -28,7 +28,7 @@ In this example, `$bar` is required and will error if not passed. `$baz` is opti
 
 The callback function needs to be of the following form:
 
-    union Sass_Value call_sass_function(
+    union Sass_Value* call_sass_function(
         const union Sass_Value s_args, 
         void *cookie
     )
