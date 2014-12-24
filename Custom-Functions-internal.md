@@ -1,6 +1,6 @@
 # Developer Documentation
 
-Custom functions are internally represented by the `Sass_C_Function_Descriptor` struct.
+Custom functions are internally represented by `struct Sass_C_Function_Descriptor`.
 
 ## Sass_C_Function_Descriptor
 
@@ -8,7 +8,7 @@ Custom functions are internally represented by the `Sass_C_Function_Descriptor` 
 struct Sass_C_Function_Descriptor {
   const char*      signature;
   Sass_C_Function  function;
-  void             *cookie;
+  void*            cookie;
 };
 ```
 
@@ -31,7 +31,7 @@ The callback function needs to be of the following form:
 ```C
 union Sass_Value* call_sass_function(
     const union Sass_Value* s_args, 
-    void *cookie
+    void*                   cookie
 )
 ```
 
@@ -42,6 +42,7 @@ The cookie can hold any pointer you want. In the `perl-libsass` implementation i
 ## Sass_Values
 
 ```C
+// allocate memory (copies passed strings)
 union Sass_Value make_sass_boolean (int val);
 union Sass_Value make_sass_number  (double val, const char* unit);
 union Sass_Value make_sass_color   (double r, double g, double b, double a);
@@ -51,6 +52,7 @@ union Sass_Value make_sass_map     (size_t len);
 union Sass_Value make_sass_null    ();
 union Sass_Value make_sass_error   (const char* msg);
 
+// deallocate memory (incl. all copied memory)
 void free_sass_value (const union Sass_Value val);
 ```
 
