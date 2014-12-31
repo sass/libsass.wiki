@@ -18,6 +18,14 @@ DEPEND=""
 RDEPEND="${DEPEND}"
 DEPEND="${DEPEND}"
 
+pkg_pretend() {
+    # older gcc is not supported
+    local major=$(gcc-major-version)
+    local minor=$(gcc-minor-version)
+    [[ "${MERGE_TYPE}" != "binary" && ( major > 4 || ( major == 4 && minor < 5 ) ) ]] && \
+        die "Sorry, but gcc earlier than 4.5 will not work for libsass."
+}
+
 src_prepare() {
    eautoreconf
 }
