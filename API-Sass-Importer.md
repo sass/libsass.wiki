@@ -1,4 +1,4 @@
-Via custom importers you can implement any possible way to import sass stylesheets, like loading them from a remote server. This feature is experimental and is implemented differently than in ruby sass. Imports have the be relative from the parent import context. Therefore we need to pass this information to the importer callback. This is currently done by passing the complete import string/path of the previous import context.
+Via custom importers you can implement any possible way to import sass stylesheets, like loading them from a remote server. This feature is experimental and is implemented differently than in ruby sass. Imports have to be relative from the parent import context. Therefore we need to pass this information to the importer callback. This is currently done by passing the complete import string/path of the previous import context.
 
 ## Return Imports
 
@@ -9,7 +9,7 @@ struct Sass_Import** rv = sass_make_import_list(1);
 rv[0] = sass_make_import(rel, abs, source, srcmap);
 ```
 
-Every import will then be included in libsass. You are allowed to only return a file path without any loaded source. This way you can ie. implement rewrite rules for import paths and leave to loading part for libsass.
+Every import will then be included in libsass. You are allowed to only return a file path without any loaded source. This way you can ie. implement rewrite rules for import paths and leave the loading part for libsass.
 
 ### Basic Usage
 
