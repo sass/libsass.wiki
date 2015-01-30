@@ -56,7 +56,7 @@ The most important is your sass file (or string of sass code).  With this, you w
 **Building a file compiler**
 
     compiler = sass_make_file_context("file.scss")
-    options = sass_file_context_get_options()
+    options = sass_file_context_get_options(compiler)
     sass_option_set_precision(options, 1)
     sass_option_set_source_comments(options, true)
 
@@ -74,7 +74,7 @@ The most important is your sass file (or string of sass code).  With this, you w
 **Building a data compiler**
 
     compiler = sass_make_data_context("div { a { color: blue; } }")
-    options = sass_data_context_get_options()
+    options = sass_data_context_get_options(compiler)
     sass_option_set_precision(options, 1)
     sass_option_set_source_comments(options, true)
 
