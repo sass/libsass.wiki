@@ -71,7 +71,7 @@ void sass_delete_value (const union Sass_Value* val);
 union Sass_Value* call_fn_foo(const union Sass_Value* s_args, void* cookie)
 {
   // we actually abuse the void* to store an "int"
-  return sass_make_number((int)cookie, "px");
+  return sass_make_number((size_t)cookie, "px");
 }
 
 int main( int argc, const char* argv[] )
