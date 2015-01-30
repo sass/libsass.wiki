@@ -91,7 +91,7 @@ int main( int argc, const char* argv[] )
 
   // create list of all custom functions
   Sass_C_Function_List fn_list = sass_make_function_list(1);
-  sass_function_set_list_entry(fn_list, fn_foo, 0);
+  sass_function_set_list_entry(fn_list, 0, fn_foo);
   sass_option_set_c_functions(ctx_opt, fn_list);
 
   // context is set up, call the compile step now
