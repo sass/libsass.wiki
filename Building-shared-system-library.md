@@ -6,6 +6,7 @@ Building via autotools
 You want to build a system library only via autotools, since it will create the proper `libtool` files to make it loadable on multiple systems. We hope this works correctly, but nobody of the `libsass` core team has much knowledge in this area. Therefore we are open for comments or improvements by people that have more experience in that matter (like package maintainers from various linux distributions).
 
 ```bash
+apt-get install autoconf libtool
 git clone https://github.com/sass/libsass.git
 cd libsass
 autoreconf --force --install
