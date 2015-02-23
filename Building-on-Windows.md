@@ -16,6 +16,14 @@ If you want to run the spec test-suite you also need [ruby] [3] and a few gems a
 gem install minitest
 ```
 
+### Mount the mingw root directory
+
+As mentioned in the [MinGW Getting Started](http://www.mingw.org/wiki/Getting_Started#toc5) guide, you should edit `C:\MinGW\msys\1.0\etc\fstab` to contain the following line:
+
+```
+C:\MinGW   /mingw
+```
+
 ### Starting a "MingGW" console
 
 Create a batch file with this content:
