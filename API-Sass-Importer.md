@@ -32,7 +32,7 @@ typedef struct Sass_C_Import_Descriptor (*Sass_C_Import_Callback);
 typedef struct Sass_Import** (*Sass_C_Import_Fn) (const char* url, const char* prev, void* cookie);
 
 // Creators for custom importer callback (with some additional pointer)
-// The pointer is mostly used to store the callback into the actual binding
+// The pointer is mostly used to store the callback into the actual function
 Sass_C_Import_Callback sass_make_importer (Sass_C_Import_Fn, void* cookie);
 
 // Getters for import function descriptors
@@ -48,6 +48,9 @@ struct Sass_Import** sass_make_import_list (size_t length);
 struct Sass_Import* sass_make_import_entry (const char* path, char* source, char* srcmap);
 struct Sass_Import* sass_make_import (const char* rel, const char* abs, char* source, char* srcmap);
 
+// set error message to abort import and to print out a message (path from existing object is used in output)
+struct Sass_Import* sass_import_set_error(struct Sass_Import* import, const char* message, size_t line, size_t col);
+
 // Setters to insert an entry into the import list (you may also use [] access directly)
 // Since we are dealing with pointers they should have a guaranteed and fixed size
 void sass_import_set_list_entry (struct Sass_Import** list, size_t idx, struct Sass_Import* entry);
@@ -62,6 +65,11 @@ const char* sass_import_get_srcmap (struct Sass_Import*);
 // The property on our struct will be reset to NULL
 char* sass_import_take_source (struct Sass_Import*);
 char* sass_import_take_srcmap (struct Sass_Import*);
+
+// Getters for import error entries
+size_t sass_import_get_error_line (struct Sass_Import*);
+size_t sass_import_get_error_column (struct Sass_Import*);
+const char* sass_import_get_error_message (struct Sass_Import*);
 
 // Deallocator for associated memory (incl. entries)
 void sass_delete_import_list (struct Sass_Import**);
