@@ -53,21 +53,29 @@ struct Sass_Options {
   // information in source-maps etc.
   char* output_path;
 
-  // For the image-url Sass function
-  char* image_path;
+  // String to be used for indentation
+  const char* indent;
+  // String to be used to for line feeds
+  const char* linefeed;
 
   // Colon-separated list of paths
   // Semicolon-separated on Windows
   // Maybe use array interface instead?
   char* include_path;
+  char* plugin_path;
 
-  // Include path (linked string list)
+  // Include paths (linked string list)
   struct string_list* include_paths;
+  // Plugin paths (linked string list)
+  struct string_list* plugin_paths;
 
   // Path to source map file
   // Enables source map generation
   // Used to create sourceMappingUrl
   char* source_map_file;
+
+  // Directly inserted in source maps
+  char* source_map_root;
 
   // Custom functions that can be called from sccs code
   Sass_C_Function_List c_functions;
@@ -93,6 +101,7 @@ struct Sass_Context : Sass_Options
   // error status
   int error_status;
   char* error_json;
+  char* error_text;
   char* error_message;
   // error position
   char* error_file;
