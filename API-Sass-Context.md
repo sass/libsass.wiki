@@ -84,6 +84,10 @@ char** plugin_paths;
 char* source_map_file;
 ```
 ```C
+// Directly inserted in source maps
+char* source_map_root;
+```
+```C
 // Custom functions that can be called from sccs code
 Sass_C_Function_List c_functions;
 ```
@@ -110,6 +114,7 @@ char* source_map_string;
 // error status
 int error_status;
 char* error_json;
+char* error_text;
 char* error_message;
 // error position
 char* error_file;
@@ -132,7 +137,7 @@ char** included_files;
 
 ```C
 // provided source string
-const char* source_string;
+char* source_string;
 ```
 
 ### Sass Context API
@@ -189,6 +194,7 @@ void sass_data_context_set_options (struct Sass_Data_Context* data_ctx, struct S
 const char* sass_context_get_output_string (struct Sass_Context* ctx);
 int sass_context_get_error_status (struct Sass_Context* ctx);
 const char* sass_context_get_error_json (struct Sass_Context* ctx);
+const char* sass_context_get_error_text (struct Sass_Context* ctx);
 const char* sass_context_get_error_message (struct Sass_Context* ctx);
 const char* sass_context_get_error_file (struct Sass_Context* ctx);
 size_t sass_context_get_error_line (struct Sass_Context* ctx);
@@ -198,6 +204,7 @@ char** sass_context_get_included_files (struct Sass_Context* ctx);
 
 // Take ownership of memory (value on context is set to 0)
 char* sass_context_take_error_json (struct Sass_Context* ctx);
+char* sass_context_take_error_text (struct Sass_Context* ctx);
 char* sass_context_take_error_message (struct Sass_Context* ctx);
 char* sass_context_take_error_file (struct Sass_Context* ctx);
 char* sass_context_take_output_string (struct Sass_Context* ctx);
@@ -226,6 +233,7 @@ const char* sass_option_get_output_path (struct Sass_Options* options);
 const char* sass_option_get_plugin_path (struct Sass_Options* options);
 const char* sass_option_get_include_path (struct Sass_Options* options);
 const char* sass_option_get_source_map_file (struct Sass_Options* options);
+const char* sass_option_get_source_map_root (struct Sass_Options* options);
 Sass_C_Function_List sass_option_get_c_functions (struct Sass_Options* options);
 Sass_C_Import_Callback sass_option_get_importer (struct Sass_Options* options);
 
@@ -244,10 +252,12 @@ void sass_option_set_output_path (struct Sass_Options* options, const char* outp
 void sass_option_set_plugin_path (struct Sass_Options* options, const char* plugin_path);
 void sass_option_set_include_path (struct Sass_Options* options, const char* include_path);
 void sass_option_set_source_map_file (struct Sass_Options* options, const char* source_map_file);
+void sass_option_set_source_map_root (struct Sass_Options* options, const char* source_map_root);
 void sass_option_set_c_functions (struct Sass_Options* options, Sass_C_Function_List c_functions);
 void sass_option_set_importer (struct Sass_Options* options, Sass_C_Import_Callback importer);
 
-// Push function for include paths (no manipulation support for now)
+// Push function for paths (no manipulation support for now)
+void sass_option_push_plugin_path (struct Sass_Options* options, const char* path);
 void sass_option_push_include_path (struct Sass_Options* options, const char* path);
 ```
 
