@@ -2,7 +2,7 @@ Via custom importers you can implement any possible way to import sass styleshee
 
 ## Return Imports
 
-You actually have to return a list of imports, since some importers may want to import multiple files from one import statement (ie. a glob/star importer).  The memory you pass with source and srcmap is taken over by libsass and freed automatically when the import is done.
+You actually have to return a list of imports, since some importers may want to import multiple files from one import statement (ie. a glob/star importer).  The memory you pass with source and srcmap is taken over by libsass and freed automatically when the import is done. You are also allowed to return `0` instead of a list, which will tell libsass to handle the import by itself (as if no custom importer was in use).
 
 ```C
 struct Sass_Import** rv = sass_make_import_list(1);
