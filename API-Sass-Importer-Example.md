@@ -55,3 +55,52 @@ gcc -o importer importer.o -lsass
 echo "@import 'foobar';" > importer.scss
 ./importer importer.scss
 ```
+
+## Importer Behavior Examples
+
+```C
+struct Sass_Import** importer(const char* url, const char* prev, void* cookie) {
+  // let libsass handle the import request
+  return NULL;
+}
+
+struct Sass_Import** importer(const char* url, const char* prev, void* cookie) {
+  // let libsass handle the request
+  // swallows »@import "http://…"« pass-through
+  // (arguably a bug)
+  struct Sass_Import** list = sass_make_import_list(1);
+  list[0] = sass_make_import_entry(url, 0, 0);
+  return list;
+}
+
+struct Sass_Import** importer(const char* url, const char* prev, void* cookie) {
+  // return an error to halt execution
+  struct Sass_Import** list = sass_make_import_list(1);
+  const char* message = "some error message";
+  list[0] = sass_make_import_entry(url, 0, 0);
+  sass_import_set_error(list[0], strdup(message), 0, 0);
+  return list;
+}
+
+struct Sass_Import** importer(const char* url, const char* prev, void* cookie) {
+  // let libsass load the file identifed by the importer
+  struct Sass_Import** list = sass_make_import_list(1);
+  list[0] = sass_make_import_entry("/tmp/file.scss", 0, 0);
+  return list;
+}
+
+struct Sass_Import** importer(const char* url, const char* prev, void* cookie) {
+  // completely hide the import
+  // (arguably a bug)
+  struct Sass_Import** list = sass_make_import_list(0);
+  return list;
+}
+
+struct Sass_Import** importer(const char* url, const char* prev, void* cookie) {
+  // completely hide the import
+  // (arguably a bug)
+  struct Sass_Import** list = sass_make_import_list(1);
+  list[0] = sass_make_import_entry(0, 0, 0);
+  return list;
+}
+```
