@@ -22,6 +22,7 @@ There are several implementations of `libsass` for a variety of languages. Here 
 
 ### Java
 * [libsass-maven-plugin](https://github.com/warmuuh/libsass-maven-plugin)
+* [jsass](https://github.com/bit3/jsass)
 
 ### JavaScript
 * [sass.js](https://github.com/medialize/sass.js)
