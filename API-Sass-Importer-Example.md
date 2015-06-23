@@ -5,9 +5,11 @@
 #include <string.h>
 #include "sass_context.h"
 
-struct Sass_Import** sass_importer(const char* url, const char* prev, void* cookie)
+Sass_Import_List sass_importer(const char* path, Sass_Importer_Entry cb, struct Sass_Compiler* comp)
 {
-  struct Sass_Import** list = sass_make_import_list(2);
+  // get the cookie from importer descriptor
+  void* cookie = sass_importer_get_cookie(cb);
+  Sass_Import_List list = sass_make_import_list(2);
   const char* local = "local { color: green; }";
   const char* remote = "remote { color: red; }";
   list[0] = sass_make_import_entry("/tmp/styles.scss", strdup(local), 0);
@@ -26,11 +28,15 @@ int main( int argc, const char* argv[] )
   struct Sass_Context* ctx = sass_file_context_get_context(file_ctx);
   struct Sass_Options* ctx_opt = sass_context_get_options(ctx);
 
-  // create and register importer
-  Sass_C_Import_Callback importer =
-    sass_make_importer(sass_importer, 0);
-  sass_option_set_importer(ctx_opt, importer);
-
+  // allocate custom importer
+  Sass_Importer_Entry c_imp =
+    sass_make_importer(sass_importer, 0, 0);
+  // create list for all custom importers
+  Sass_Importer_List imp_list = sass_make_importer_list(1);
+  // put the only importer on to the list
+  sass_importer_set_list_entry(imp_list, 0, c_imp);
+  // register list on to the context options
+  sass_option_set_c_importers(ctx_opt, imp_list);
   // context is set up, call the compile step now
   int status = sass_compile_file_context(file_ctx);
 
@@ -59,47 +65,47 @@ echo "@import 'foobar';" > importer.scss
 ## Importer Behavior Examples
 
 ```C
-struct Sass_Import** importer(const char* url, const char* prev, void* cookie) {
+Sass_Import_List importer(const char* path, Sass_Importer_Entry cb, struct Sass_Compiler* comp) {
   // let libsass handle the import request
   return NULL;
 }
 
-struct Sass_Import** importer(const char* url, const char* prev, void* cookie) {
+Sass_Import_List importer(const char* path, Sass_Importer_Entry cb, struct Sass_Compiler* comp) {
   // let libsass handle the request
   // swallows »@import "http://…"« pass-through
   // (arguably a bug)
-  struct Sass_Import** list = sass_make_import_list(1);
+  Sass_Import_List list = sass_make_import_list(1);
   list[0] = sass_make_import_entry(url, 0, 0);
   return list;
 }
 
-struct Sass_Import** importer(const char* url, const char* prev, void* cookie) {
+Sass_Import_List importer(const char* path, Sass_Importer_Entry cb, struct Sass_Compiler* comp) {
   // return an error to halt execution
-  struct Sass_Import** list = sass_make_import_list(1);
+  Sass_Import_List list = sass_make_import_list(1);
   const char* message = "some error message";
   list[0] = sass_make_import_entry(url, 0, 0);
   sass_import_set_error(list[0], strdup(message), 0, 0);
   return list;
 }
 
-struct Sass_Import** importer(const char* url, const char* prev, void* cookie) {
+Sass_Import_List importer(const char* path, Sass_Importer_Entry cb, struct Sass_Compiler* comp) {
   // let libsass load the file identifed by the importer
-  struct Sass_Import** list = sass_make_import_list(1);
+  Sass_Import_List list = sass_make_import_list(1);
   list[0] = sass_make_import_entry("/tmp/file.scss", 0, 0);
   return list;
 }
 
-struct Sass_Import** importer(const char* url, const char* prev, void* cookie) {
+Sass_Import_List importer(const char* path, Sass_Importer_Entry cb, struct Sass_Compiler* comp) {
   // completely hide the import
   // (arguably a bug)
-  struct Sass_Import** list = sass_make_import_list(0);
+  Sass_Import_List list = sass_make_import_list(0);
   return list;
 }
 
-struct Sass_Import** importer(const char* url, const char* prev, void* cookie) {
+Sass_Import_List importer(const char* path, Sass_Importer_Entry cb, struct Sass_Compiler* comp) {
   // completely hide the import
   // (arguably a bug)
-  struct Sass_Import** list = sass_make_import_list(1);
+  Sass_Import_List list = sass_make_import_list(1);
   list[0] = sass_make_import_entry(0, 0, 0);
   return list;
 }
