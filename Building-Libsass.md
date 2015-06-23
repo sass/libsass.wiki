@@ -69,7 +69,7 @@ We use two CI services to automatically test all commits against the latest [spe
 - [Libsass on Travis-CI (linux)] [7] 
 [![Build Status](https://travis-ci.org/sass/libsass.png?branch=master)](https://travis-ci.org/sass/libsass)
 - [Libsass on AppVeyor (windows)] [8] 
-[![Build status](https://ci.appveyor.com/api/projects/status/fygd59bg9neny8qt/branch/master?svg=true)](https://ci.appveyor.com/project/mgreter/libsass-513/branch/master)
+[![Build status](https://ci.appveyor.com/api/projects/status/github/sass/libsass?svg=true)](https://ci.appveyor.com/project/mgreter/libsass-513/branch/master)
 
 Why not using CMake?
 --
