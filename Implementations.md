@@ -9,6 +9,10 @@ There are several implementations of `libsass` for a variety of languages. Here 
 * [go_sass](https://github.com/suapapa/go_sass)
 * [go-sass](https://github.com/SamWhited/go-sass)
 
+### Haskell
+* [hlibsass](http://hackage.haskell.org/package/hlibsass) (low-level bindings)
+* [hsass](http://hackage.haskell.org/package/hsass) (higher-level API)
+
 ### Lua
 * [lua-sass](https://github.com/craigbarnes/lua-sass)
 
