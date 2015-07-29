@@ -55,38 +55,40 @@ The most important is your sass file (or string of sass code).  With this, you w
 
 **Building a file compiler**
 
-    compiler = sass_make_file_context("file.scss")
-    options = sass_file_context_get_options(compiler)
+    context = sass_make_file_context("file.scss")
+    compiler = sass_make_file_compiler(sass_context)
+    options = sass_file_context_get_options(context)
     sass_option_set_precision(options, 1)
     sass_option_set_source_comments(options, true)
 
-    sass_file_context_set_options(compiler, options)
+    sass_file_context_set_options(context, options)
     sass_compiler_parse(compiler)
     sass_compiler_execute(compiler)
 
-    output = sass_context_get_output_string(compiler)
+    output = sass_context_get_output_string(context)
     // Retrieve errors during compilation
-    error_status = sass_context_get_error_status(compiler)
-    json_error = sass_context_get_error_json(compiler)
+    error_status = sass_context_get_error_status(context)
+    json_error = sass_context_get_error_json(context)
     // Release memory dedicated to the C compiler
     sass_delete_compiler(compiler)
 
 **Building a data compiler**
 
-    compiler = sass_make_data_context("div { a { color: blue; } }")
-    options = sass_data_context_get_options(compiler)
+    context = sass_make_data_context("div { a { color: blue; } }")
+    compiler = sass_make_data_compiler(context)
+    options = sass_data_context_get_options(context)
     sass_option_set_precision(options, 1)
     sass_option_set_source_comments(options, true)
 
-    sass_data_context_set_options(compiler, options)
+    sass_data_context_set_options(context, options)
     sass_compiler_parse(compiler)
     sass_compiler_execute(compiler)
 
-    output = sass_context_get_output_string(compiler)
+    output = sass_context_get_output_string(context)
     // div a { color: blue; }
     // Retrieve errors during compilation
-    error_status = sass_context_get_error_status(compiler)
-    json_error = sass_context_get_error_json(compiler)
+    error_status = sass_context_get_error_status(context)
+    json_error = sass_context_get_error_json(context)
     // Release memory dedicated to the C compiler
     sass_delete_compiler(compiler)
 
