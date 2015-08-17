@@ -48,10 +48,10 @@ To build dynamic/shared library (`libsass.dll`):
 SET LIBSASS_STATIC_LIB=
 
 :: debug build:
-"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln
+"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln
 
 :: release build:
-"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln ^
+"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln ^
 /p:Configuration=Release
 
 :: where X is the system drive letter.
@@ -64,11 +64,10 @@ To build static library (`libsass.lib`):
 SET LIBSASS_STATIC_LIB=1
 
 :: debug build:
-"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln
+"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln
 
 :: release build:
-"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln ^
-/p:Configuration=Release
+"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln /p:Configuration=Release
 
 :: where X is the system drive letter.
 ```
@@ -82,10 +81,10 @@ To build dynamic/shared library (`libsass.dll`):
 $env:LIBSASS_STATIC_LIB=$null
 
 # debug build:
-&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln
+&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln
 
 # release build:
-&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln `
+&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln `
 /p:Configuration=Release
 
 # where X is the system drive letter.
