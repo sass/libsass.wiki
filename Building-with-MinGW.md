@@ -1,7 +1,4 @@
-We support builds via MingGW and via Visual Studio Community 2013.  
-Both should be considered experimental (MinGW was better tested)!
-
-## Building via MingGW (makefiles)
+## Building LibSass with MingGW (makefiles)
 
 First grab the latest [MinGW for windows] [1] installer. Once it is installed, you can click on continue or open the Installation Manager via `bin\mingw-get.exe`.
 
@@ -104,36 +101,3 @@ mingw32-make -C libsass
 ```
 
 By the way , if you are using java jna , [JNAerator](http://jnaerator.googlecode.com/) is a good tool.
-
-## Building via Visual Studio Community 2013
-
-Open a Visual Studio 2013 command prompt:
-- `VS2013 x86 Native Tools Command Prompt`
-
-Note: When I installed the community edition, I only got the 2012 command prompts. I copied them from the Startmenu to the Desktop and adjusted the paths from `Visual Studio 11.0` to `Visual Studio 12.0`. Since `libsass` uses some `C++11` features, you need at least a MSVC 2013 compiler (v120).
-
-### Get the source
-```bash
-# using git is preferred
-git clone https://github.com/sass/libsass.git
-git clone https://github.com/sass/sassc.git libsass/sassc
-# only needed if you want to run the testsuite
-git clone https://github.com/sass/sass-spec.git libsass/sass-spec
-```
-
-### Compile sassc
-
-Sometimes `msbuild` seems not available from the command prompt. Just search for it and add it to the global path. It seems to be included in the .net folders too. 
-
-```bat
-cd libsass
-REM set PATH=%PATH%;%PROGRAMFILES%\MSBuild\12.0\Bin
-msbuild /m:4 /p:Configuration=Release win\libsass.sln
-REM running the spec test-suite manually (needs ruby and minitest gem)
-ruby sass-spec\sass-spec.rb -c win\bin\sassc.exe -s --ignore-todo sass-spec/spec
-cd ..
-```
-
-[1]: http://sourceforge.net/projects/mingw/files/latest/download?source=files
-[2]: https://msysgit.github.io/
-[3]: http://rubyinstaller.org/
