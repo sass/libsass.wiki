@@ -44,17 +44,23 @@ Open a command prompt:
 To build dynamic/shared library (`libsass.dll`):
 
 ```cmd
+:: first make sure if the static knob is unset:
 SET LIBSASS_STATIC_LIB=
+
+:: build:
 "X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln
-:: where X is the system drive.
+:: where X is the system drive letter.
 ```
 
 To build static library (`libsass.lib`):
 
 ```powershell
+:: first set the static knob (environment variable):
 SET LIBSASS_STATIC_LIB=1
+
+:: build:
 "X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln
-:: where X is the system drive.
+:: where X is the system drive letter.
 ```
 
 #### From PowerShell:
@@ -62,41 +68,21 @@ SET LIBSASS_STATIC_LIB=1
 To build dynamic/shared library (`libsass.dll`):
 
 ```powershell
+# first make sure if the static knob is unset:
 $env:LIBSASS_STATIC_LIB=$null
+
+# build:
 &"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln
-# where X is the system drive.
+# where X is the system drive letter.
 ```
 
 To build static library (`libsass.lib`):
 
 ```powershell
+# first set the static knob (environment variable):
 $env:LIBSASS_STATIC_LIB=1
+
+# build:
 &"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln
-# where X is the system drive.
+# where X is the system drive letter.
 ```
-
-### Get the source
-```bash
-# using git is preferred
-git clone https://github.com/sass/libsass.git
-git clone https://github.com/sass/sassc.git libsass/sassc
-# only needed if you want to run the testsuite
-git clone https://github.com/sass/sass-spec.git libsass/sass-spec
-```
-
-### Compile sassc
-
-Sometimes `msbuild` seems not available from the command prompt. Just search for it and add it to the global path. It seems to be included in the .net folders too. 
-
-```bat
-cd libsass
-REM set PATH=%PATH%;%PROGRAMFILES%\MSBuild\12.0\Bin
-msbuild /m:4 /p:Configuration=Release win\libsass.sln
-REM running the spec test-suite manually (needs ruby and minitest gem)
-ruby sass-spec\sass-spec.rb -c win\bin\sassc.exe -s --ignore-todo sass-spec/spec
-cd ..
-```
-
-[1]: http://sourceforge.net/projects/mingw/files/latest/download?source=files
-[2]: https://msysgit.github.io/
-[3]: http://rubyinstaller.org/
