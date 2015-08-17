@@ -8,7 +8,7 @@ It is recommended to have `git` install and available in `PATH`, so to deduce th
 
 ### Build Steps:
 
-## From Visual Studio:
+#### From Visual Studio:
 
 On opening the `win\libsass.sln` solution and build (Ctrl+Shift+B) to build `libsass.dll`.
 
@@ -32,7 +32,7 @@ Visual Studio will form the filtered source tree as shown below:
 
 If there is a libsass code file appearing under External Dependencies, it can be changed by altering the `win\libsass.vcxproj.filters` file or dragging in Solution Explorer. 
 
-## From Command Prompt:
+#### From Command Prompt:
 
 Note in the following commands:
 
