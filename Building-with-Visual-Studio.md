@@ -36,8 +36,8 @@ If there is a libsass code file appearing under External Dependencies, it can be
 
 Note in the following commands:
 
-`X`: System Drive
-`12.0`: Visual Studio 2013's MSBuild, for VS2015 replace `12.0` with `14.0`
+- `X`: System Drive
+- `12.0`: Visual Studio 2013's MSBuild, for VS2015 replace `12.0` with `14.0`
 
 Open a command prompt:
 
