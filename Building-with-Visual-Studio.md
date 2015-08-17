@@ -51,7 +51,8 @@ SET LIBSASS_STATIC_LIB=
 "X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln
 
 :: release build:
-"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln /p:Configuration=Release
+"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln ^
+/p:Configuration=Release
 
 :: where X is the system drive letter.
 ```
@@ -66,7 +67,8 @@ SET LIBSASS_STATIC_LIB=1
 "X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln
 
 :: release build:
-"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln /p:Configuration=Release
+"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln ^
+/p:Configuration=Release
 
 :: where X is the system drive letter.
 ```
@@ -83,7 +85,8 @@ $env:LIBSASS_STATIC_LIB=$null
 &"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln
 
 # release build:
-&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln /p:Configuration=Release
+&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln `
+/p:Configuration=Release
 
 # where X is the system drive letter.
 ```
@@ -98,7 +101,8 @@ $env:LIBSASS_STATIC_LIB=1
 &"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln
 
 # release build:
-&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln /p:Configuration=Release
+&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln `
+/p:Configuration=Release
 
 # where X is the system drive letter.
 ```
