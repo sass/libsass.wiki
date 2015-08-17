@@ -67,7 +67,8 @@ SET LIBSASS_STATIC_LIB=1
 "X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln
 
 :: release build:
-"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln /p:Configuration=Release
+"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln ^
+/p:Configuration=Release
 
 :: where X is the system drive letter.
 ```
@@ -97,10 +98,10 @@ To build static library (`libsass.lib`):
 $env:LIBSASS_STATIC_LIB=1
 
 # build:
-&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln
+&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln
 
 # release build:
-&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" path\to\libsass\win\libsass.sln `
+&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln `
 /p:Configuration=Release
 
 # where X is the system drive letter.
