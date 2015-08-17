@@ -4,7 +4,7 @@
 
 The minimum requirement to build LibSass with Visual Studio is "Visual Studio 2013 Express for Desktop". 
 
-Additionally, it is recommended to have `git` install and available in `PATH`, so to deduce the `libsass` version information. For instance, if GitHub for Windows (https://windows.github.com/) is installed, the `PATH` will have an entry resembling: `X:\Users\<YOUR_NAME>\AppData\Local\GitHub\PortableGit_<SOME_GUID>\cmd\` (where `X` is the drive letter of your system drive letter). If `git` is not available, inquiring the LibSass version will result in `[NA]`.
+Additionally, it is recommended to have `git` installed and available in `PATH`, so to deduce the `libsass` version information. For instance, if GitHub for Windows (https://windows.github.com/) is installed, the `PATH` will have an entry resembling: `X:\Users\<YOUR_NAME>\AppData\Local\GitHub\PortableGit_<SOME_GUID>\cmd\` (where `X` is the drive letter of system drive). If `git` is not available, inquiring the LibSass version will result in `[NA]`.
 
 ### Build Steps:
 
@@ -44,7 +44,7 @@ Open a command prompt:
 To build dynamic/shared library (`libsass.dll`):
 
 ```cmd
-:: first make sure if the static knob is unset:
+:: first unset the static knob:
 SET LIBSASS_STATIC_LIB=
 
 :: build:
@@ -68,7 +68,7 @@ SET LIBSASS_STATIC_LIB=1
 To build dynamic/shared library (`libsass.dll`):
 
 ```powershell
-# first make sure if the static knob is unset:
+# first unset the static knob:
 $env:LIBSASS_STATIC_LIB=$null
 
 # build:
