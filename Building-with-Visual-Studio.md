@@ -57,7 +57,7 @@ SET LIBSASS_STATIC_LIB=1
 :: where X is the system drive.
 ```
 
-## From PowerShell:
+#### From PowerShell:
 
 To build dynamic/shared library (`libsass.dll`):
 
