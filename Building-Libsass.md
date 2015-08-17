@@ -16,7 +16,8 @@ Linux is the main target for `libsass` and we support two ways to build `libsass
 
 Windows build support was added very recently and should be considered experimental. Credits go to @darrenkopp and @am11 for their work on getting `libsass` and `sassc` to compile with visual studio!
 
-- [Building on Windows] [3]
+- [Building with MinGW] [3]
+- [Building with Visual Studio] [11]
 
 ### Building on Max OS X (untested)
 
@@ -83,7 +84,7 @@ Miscellaneous
 
 [1]: https://github.com/sass/libsass/wiki/Building-with-makefiles
 [2]: https://github.com/sass/libsass/wiki/Building-with-autotools
-[3]: https://github.com/sass/libsass/wiki/Building-on-Windows
+[3]: https://github.com/sass/libsass/wiki/Building-with-MinGW
 [4]: https://github.com/sass/libsass/wiki/Building-shared-system-library
 [5]: https://github.com/sass/sass-spec
 [6]: https://github.com/sass/sassc
@@ -91,3 +92,4 @@ Miscellaneous
 [8]: https://github.com/sass/libsass/blob/master/appveyor.yml
 [9]: https://github.com/sass/libsass/wiki/Implementations
 [10]: https://github.com/sass/libsass/wiki/Building-on-Mac-OS-X
+[11]: https://github.com/sass/libsass/wiki/Building-with-Visual-Studio
