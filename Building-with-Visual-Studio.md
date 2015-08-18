@@ -34,10 +34,10 @@ If there is a libsass code file appearing under External Dependencies, it can be
 
 #### From Command Prompt:
 
-Note in the following commands:
+Notice that in the following commands:
 
-- `X`: System Drive
-- `12.0`: Visual Studio 2013's MSBuild, for VS2015 replace `12.0` with `14.0`
+* If the platform is 32-bit Windows, replace `ProgramFiles(x86)` with `ProgramFiles`.
+* To build with Visual Studio 2015, replace `12.0` with `14.0` in the aforementioned command.
 
 Open a command prompt:
 
