@@ -45,10 +45,10 @@ To build dynamic/shared library (`libsass.dll`):
 
 ```cmd
 :: debug build:
-"%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=
+"%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\libsass.sln
 
 :: release build:
-"%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB= ^
+"%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\libsass.sln ^
 /p:Configuration=Release
 ```
 
@@ -59,7 +59,7 @@ To build static library (`libsass.lib`):
 "%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=1
 
 :: release build:
-"%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=1
+"%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=1 ^
 /p:Configuration=Release
 ```
 
@@ -69,10 +69,10 @@ To build dynamic/shared library (`libsass.dll`):
 
 ```powershell
 # debug build:
-&"${env:ProgramFiles(x86)}\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=
+&"${env:ProgramFiles(x86)}\MSBuild\12.0\Bin\MSBuild" win\libsass.sln
 
 # release build:
-&"${env:ProgramFiles(x86)}\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB= `
+&"${env:ProgramFiles(x86)}\MSBuild\12.0\Bin\MSBuild" win\libsass.sln `
 /p:Configuration=Release
 ```
 
@@ -80,7 +80,8 @@ To build static library (`libsass.lib`):
 
 ```powershell
 # build:
-&"${env:ProgramFiles(x86)}\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=1
+&"${env:ProgramFiles(x86)}\MSBuild\12.0\Bin\MSBuild" win\libsass.sln `
+/p:LIBSASS_STATIC_LIB=1
 
 # release build:
 &"${env:ProgramFiles(x86)}\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=1 `
