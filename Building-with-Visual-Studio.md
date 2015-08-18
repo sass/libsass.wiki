@@ -44,33 +44,23 @@ Open a command prompt:
 To build dynamic/shared library (`libsass.dll`):
 
 ```cmd
-:: first unset the static knob:
-SET LIBSASS_STATIC_LIB=
-
 :: debug build:
-"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln
+"%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=
 
 :: release build:
-"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln ^
+"%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB= ^
 /p:Configuration=Release
-
-:: where X is the system drive letter.
 ```
 
 To build static library (`libsass.lib`):
 
 ```cmd
-:: first set the static knob (environment variable):
-SET LIBSASS_STATIC_LIB=1
-
 :: debug build:
-"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln
+"%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=1
 
 :: release build:
-"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln ^
+"%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=1
 /p:Configuration=Release
-
-:: where X is the system drive letter.
 ```
 
 #### From PowerShell:
@@ -78,31 +68,21 @@ SET LIBSASS_STATIC_LIB=1
 To build dynamic/shared library (`libsass.dll`):
 
 ```powershell
-# first unset the static knob:
-$env:LIBSASS_STATIC_LIB=$null
-
 # debug build:
-&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln
+&"${env:ProgramFiles(x86)}\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=
 
 # release build:
-&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln `
+&"${env:ProgramFiles(x86)}\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB= `
 /p:Configuration=Release
-
-# where X is the system drive letter.
 ```
 
 To build static library (`libsass.lib`):
 
 ```powershell
-# first set the static knob (environment variable):
-$env:LIBSASS_STATIC_LIB=1
-
 # build:
-&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln
+&"${env:ProgramFiles(x86)}\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=1
 
 # release build:
-&"X:\Program Files (x86)\MSBuild\12.0\Bin\MSBuild" libsass\win\libsass.sln `
+&"${env:ProgramFiles(x86)}\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=1 `
 /p:Configuration=Release
-
-# where X is the system drive letter.
 ```
