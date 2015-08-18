@@ -56,11 +56,12 @@ To build static library (`libsass.lib`):
 
 ```cmd
 :: debug build:
-"%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=1
+"%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\libsass.sln ^
+/p:LIBSASS_STATIC_LIB=1
 
 :: release build:
-"%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=1 ^
-/p:Configuration=Release
+"%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\libsass.sln ^
+/p:LIBSASS_STATIC_LIB=1 /p:Configuration=Release
 ```
 
 #### From PowerShell:
@@ -84,6 +85,6 @@ To build static library (`libsass.lib`):
 /p:LIBSASS_STATIC_LIB=1
 
 # release build:
-&"${env:ProgramFiles(x86)}\MSBuild\12.0\Bin\MSBuild" win\libsass.sln /p:LIBSASS_STATIC_LIB=1 `
-/p:Configuration=Release
+&"${env:ProgramFiles(x86)}\MSBuild\12.0\Bin\MSBuild" win\libsass.sln `
+/p:LIBSASS_STATIC_LIB=1 /p:Configuration=Release
 ```
