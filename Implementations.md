@@ -8,6 +8,7 @@ There are several implementations of `libsass` for a variety of languages. Here 
 * [go-libsass](https://github.com/wellington/go-libsass)
 * [go_sass](https://github.com/suapapa/go_sass)
 * [go-sass](https://github.com/SamWhited/go-sass)
+* [Wellington](http://getwt.io/) Sass tool with spriting and image functions
 
 ### Haskell
 * [hlibsass](http://hackage.haskell.org/package/hlibsass) (low-level bindings)
